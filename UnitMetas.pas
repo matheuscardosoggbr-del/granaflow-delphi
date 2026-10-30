@@ -4,7 +4,8 @@ interface
 
 uses
   System.SysUtils, System.Classes, Vcl.Forms, Vcl.Controls, Vcl.StdCtrls,
-  Vcl.DBCtrls, Vcl.DBGrids, Data.DB, FireDAC.Comp.Client, UnitDMDB;
+  Vcl.DBCtrls, Vcl.DBGrids, Vcl.Dialogs, Data.DB, FireDAC.Comp.Client,
+  UnitDMDB;
 
 type
   TFormMetas = class(TForm)
@@ -45,6 +46,8 @@ begin
   FMetas.Connection := DMDB.DB;
   FMetas.TableName := 'metas';
   FMetas.Active := True;
+  FMetas.FieldByName('data_inicio').EditMask := '!99/99/0000;1;_';
+  FMetas.FieldByName('data_fim').EditMask := '!99/99/0000;1;_';
   FSource := TDataSource.Create(Self);
   FSource.DataSet := FMetas;
   FDescricao.DataSource := FSource;
@@ -74,14 +77,29 @@ end;
 
 procedure TFormMetas.SalvarMeta(Sender: TObject);
 begin
-  if FMetas.State in dsEditModes then
-    FMetas.FieldByName('id_usuario').AsInteger := UsuarioLogadoId;
-  if FMetas.State in dsEditModes then FMetas.Post;
+  if not (FMetas.State in dsEditModes) then
+    Exit;
+
+  if Trim(FMetas.FieldByName('nome_meta').AsString) = '' then
+  begin
+    ShowMessage('Informe o nome da meta.');
+    Exit;
+  end;
+
+  if FMetas.FieldByName('valor_limite').AsCurrency <= 0 then
+  begin
+    ShowMessage('Informe um valor limite maior que zero.');
+    Exit;
+  end;
+
+  FMetas.FieldByName('id_usuario').AsInteger := UsuarioLogadoId;
+  FMetas.Post;
 end;
 
 procedure TFormMetas.ExcluirMeta(Sender: TObject);
 begin
-  if not FMetas.IsEmpty then FMetas.Delete;
+  if not FMetas.IsEmpty then
+    FMetas.Delete;
 end;
 
 end.

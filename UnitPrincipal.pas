@@ -72,37 +72,43 @@ end;
 
 procedure TPrincipal.AbrirGastos(Sender: TObject);
 begin
-  if not Assigned(FormGastos) then FormGastos := TFormGastos.Create(Application);
+  if not Assigned(FormGastos) then
+    FormGastos := TFormGastos.Create(Application);
   MostrarTela(FormGastos, CardGastos);
 end;
 
 procedure TPrincipal.AbrirReceitas(Sender: TObject);
 begin
-  if not Assigned(FormReceitas) then FormReceitas := TFormReceitas.Create(Application);
+  if not Assigned(FormReceitas) then
+    FormReceitas := TFormReceitas.Create(Application);
   MostrarTela(FormReceitas, CardReceitas);
 end;
 
 procedure TPrincipal.AbrirPainel(Sender: TObject);
 begin
-  if not Assigned(FormPainel) then FormPainel := TFormPainel.Create(Application);
+  if not Assigned(FormPainel) then
+    FormPainel := TFormPainel.Create(Application);
   MostrarTela(FormPainel, CardPainel);
 end;
 
 procedure TPrincipal.AbrirCategorias(Sender: TObject);
 begin
-  if not Assigned(FormCategorias) then FormCategorias := TFormCategorias.Create(Application);
+  if not Assigned(FormCategorias) then
+    FormCategorias := TFormCategorias.Create(Application);
   MostrarTela(FormCategorias, CardCategorias);
 end;
 
 procedure TPrincipal.AbrirMetas(Sender: TObject);
 begin
-  if not Assigned(FormMetas) then FormMetas := TFormMetas.Create(Application);
+  if not Assigned(FormMetas) then
+    FormMetas := TFormMetas.Create(Application);
   MostrarTela(FormMetas, CardMetas);
 end;
 
 procedure TPrincipal.AbrirRelatorios(Sender: TObject);
 begin
-  if not Assigned(FormRelatorios) then FormRelatorios := TFormRelatorios.Create(Application);
+  if not Assigned(FormRelatorios) then
+    FormRelatorios := TFormRelatorios.Create(Application);
   MostrarTela(FormRelatorios, CardRelatorios);
 end;
 
@@ -126,19 +132,22 @@ end;
 
 procedure TPrincipal.AbrirSalario(Sender: TObject);
 begin
-  if not Assigned(FormSalario) then FormSalario := TFormSalario.Create(Application);
+  if not Assigned(FormSalario) then
+    FormSalario := TFormSalario.Create(Application);
   MostrarTela(FormSalario, CardSalario);
 end;
 
 procedure TPrincipal.AbrirRecorrentes(Sender: TObject);
 begin
-  if not Assigned(FormRecorrentes) then FormRecorrentes := TFormRecorrentes.Create(Application);
+  if not Assigned(FormRecorrentes) then
+    FormRecorrentes := TFormRecorrentes.Create(Application);
   MostrarTela(FormRecorrentes, CardRecorrentes);
 end;
 
 procedure TPrincipal.AbrirGuardado(Sender: TObject);
 begin
-  if not Assigned(FormGuardado) then FormGuardado := TFormGuardado.Create(Application);
+  if not Assigned(FormGuardado) then
+    FormGuardado := TFormGuardado.Create(Application);
   MostrarTela(FormGuardado, CardGuardado);
 end;
 

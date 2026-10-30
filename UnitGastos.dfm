@@ -61,6 +61,7 @@ object FormGastos: TFormGastos
     Top = 78
     Width = 180
     Style = csDropDownList
+    OnChange = CategoriaAlterada
     TabOrder = 3
   end
   object BNovo: TButton

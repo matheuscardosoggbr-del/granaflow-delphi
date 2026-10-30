@@ -68,7 +68,7 @@ begin
     DMDB.Qusuarios.Open;
     if DMDB.Qusuarios.IsEmpty then
     begin
-      ShowMessage('E-mail nao encontrado.');
+      ShowMessage('E-mail não encontrado.');
       Exit;
     end;
     if DMDB.Qusuarios.FieldByName('senha').AsString <> Senha then
@@ -82,7 +82,7 @@ begin
     Principal.Show;
   except
     on E: Exception do
-      ShowMessage('Nao foi possivel entrar: ' + E.Message);
+      ShowMessage('Não foi possível entrar: ' + E.Message);
   end;
 end;
 

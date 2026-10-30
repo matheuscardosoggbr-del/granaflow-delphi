@@ -19,7 +19,8 @@ type
     procedure Cadastrar(Sender: TObject);
   end;
 
-var FormCadastro: TFormCadastro;
+var
+  FormCadastro: TFormCadastro;
 
 implementation
 
@@ -29,11 +30,23 @@ procedure TFormCadastro.Cadastrar(Sender: TObject);
 var Consulta: TFDQuery;
 begin
   if Trim(ENome.Text) = '' then
-  begin ShowMessage('Informe seu nome.'); Exit; end;
+  begin
+    ShowMessage('Informe seu nome.');
+    ENome.SetFocus;
+    Exit;
+  end;
   if Trim(EEmail.Text) = '' then
-  begin ShowMessage('Informe seu e-mail.'); Exit; end;
+  begin
+    ShowMessage('Informe seu e-mail.');
+    EEmail.SetFocus;
+    Exit;
+  end;
   if ESenha.Text = '' then
-  begin ShowMessage('Informe uma senha.'); Exit; end;
+  begin
+    ShowMessage('Informe uma senha.');
+    ESenha.SetFocus;
+    Exit;
+  end;
 
   Consulta := TFDQuery.Create(nil);
   try

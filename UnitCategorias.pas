@@ -4,7 +4,8 @@ interface
 
 uses
   System.SysUtils, System.Classes, Vcl.Forms, Vcl.Controls, Vcl.StdCtrls,
-  Vcl.DBCtrls, Vcl.DBGrids, Data.DB, FireDAC.Comp.Client, UnitDMDB;
+  Vcl.DBCtrls, Vcl.DBGrids, Vcl.Dialogs, Data.DB, FireDAC.Comp.Client,
+  UnitDMDB;
 
 type
   TFormCategorias = class(TForm)
@@ -65,14 +66,23 @@ end;
 
 procedure TFormCategorias.SalvarCategoria(Sender: TObject);
 begin
-  if FCategorias.State in dsEditModes then
-    FCategorias.FieldByName('id_usuario').AsInteger := UsuarioLogadoId;
-  if FCategorias.State in dsEditModes then FCategorias.Post;
+  if not (FCategorias.State in dsEditModes) then
+    Exit;
+
+  if Trim(FCategorias.FieldByName('nome').AsString) = '' then
+  begin
+    ShowMessage('Informe o nome da categoria.');
+    Exit;
+  end;
+
+  FCategorias.FieldByName('id_usuario').AsInteger := UsuarioLogadoId;
+  FCategorias.Post;
 end;
 
 procedure TFormCategorias.ExcluirCategoria(Sender: TObject);
 begin
-  if not FCategorias.IsEmpty then FCategorias.Delete;
+  if not FCategorias.IsEmpty then
+    FCategorias.Delete;
 end;
 
 end.

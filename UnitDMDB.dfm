@@ -52,11 +52,13 @@ object DMDB: TDMDB
       AutoGenerateValue = arDefault
       FieldName = 'data_criacao'
       Origin = 'data_criacao'
+      EditMask = '!99/99/0000;1;_'
     end
     object TbUsuariosdata_atualizacao: TDateTimeField
       AutoGenerateValue = arDefault
       FieldName = 'data_atualizacao'
       Origin = 'data_atualizacao'
+      EditMask = '!99/99/0000;1;_'
     end
   end
   object DsUsuarios: TDataSource
@@ -103,7 +105,8 @@ object DMDB: TDMDB
       Required = True
       Precision = 10
       Size = 2
-      EditMask = '#,##0.00;-,##0.00;_'
+      DisplayFormat = '#,##0.00'
+      EditFormat = '0.00'
     end
     object TbGastosdata_gasto: TDateField
       FieldName = 'data_gasto'
@@ -115,11 +118,13 @@ object DMDB: TDMDB
       AutoGenerateValue = arDefault
       FieldName = 'data_criacao'
       Origin = 'data_criacao'
+      EditMask = '!99/99/0000;1;_'
     end
     object TbGastosdata_atualizacao: TDateTimeField
       AutoGenerateValue = arDefault
       FieldName = 'data_atualizacao'
       Origin = 'data_atualizacao'
+      EditMask = '!99/99/0000;1;_'
     end
   end
   object DsGastos: TDataSource
@@ -155,7 +160,6 @@ object DMDB: TDMDB
       Required = True
       Precision = 10
       Size = 2
-      EditMask = '#,##0.00;-,##0.00;_'
     end
   end
   object DataSource4: TDataSource
@@ -217,7 +221,6 @@ object DMDB: TDMDB
       Required = True
       Precision = 10
       Size = 2
-      EditMask = '#,##0.00;-,##0.00;_'
     end
     object TbReceitadata_receita: TDateField
       FieldName = 'data_receita'
@@ -228,10 +231,7 @@ object DMDB: TDMDB
     object TbReceitadata_criacao: TDateTimeField
       FieldName = 'data_criacao'
       Origin = 'data_criacao'
-    end
-    object TbReceitadata_atualizacao: TDateTimeField
-      FieldName = 'data_atualizacao'
-      Origin = 'data_atualizacao'
+      EditMask = '!99/99/0000;1;_'
     end
   end
   object DataSource7: TDataSource

@@ -4,7 +4,8 @@ interface
 
 uses
   System.SysUtils, System.Classes, Vcl.Forms, Vcl.Controls, Vcl.StdCtrls,
-  Vcl.DBCtrls, Vcl.DBGrids, Data.DB, FireDAC.Comp.Client, UnitDMDB;
+  Vcl.DBCtrls, Vcl.DBGrids, Vcl.Dialogs, Data.DB, FireDAC.Comp.Client,
+  UnitDMDB;
 
 type
   TFormGuardado = class(TForm)
@@ -41,6 +42,7 @@ begin
   FTabela.Connection := DMDB.DB;
   FTabela.TableName := 'dinheiro_guardado';
   FTabela.Active := True;
+  FTabela.FieldByName('data_registro').EditMask := '!99/99/0000;1;_';
   FSource := TDataSource.Create(Self);
   FSource.DataSet := FTabela;
   FDescricao.DataSource := FSource;
@@ -67,14 +69,29 @@ end;
 
 procedure TFormGuardado.Salvar(Sender: TObject);
 begin
-  if FTabela.State in dsEditModes then
-    FTabela.FieldByName('id_usuario').AsInteger := UsuarioLogadoId;
-  if FTabela.State in dsEditModes then FTabela.Post;
+  if not (FTabela.State in dsEditModes) then
+    Exit;
+
+  if Trim(FTabela.FieldByName('descricao').AsString) = '' then
+  begin
+    ShowMessage('Informe uma descrição.');
+    Exit;
+  end;
+
+  if FTabela.FieldByName('valor').AsCurrency <= 0 then
+  begin
+    ShowMessage('Informe um valor maior que zero.');
+    Exit;
+  end;
+
+  FTabela.FieldByName('id_usuario').AsInteger := UsuarioLogadoId;
+  FTabela.Post;
 end;
 
 procedure TFormGuardado.Excluir(Sender: TObject);
 begin
-  if not FTabela.IsEmpty then FTabela.Delete;
+  if not FTabela.IsEmpty then
+    FTabela.Delete;
 end;
 
 end.

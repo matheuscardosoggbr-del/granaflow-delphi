@@ -44,7 +44,6 @@ object FormMetas: TFormMetas
     Top = 78
     Width = 120
     DataField = 'valor_limite'
-    EditMask = '#,##0.00;-,##0.00;_'
     TabOrder = 1
   end
   object FGuardado: TDBEdit
@@ -52,7 +51,6 @@ object FormMetas: TFormMetas
     Top = 78
     Width = 120
     DataField = 'valor_guardado'
-    EditMask = '#,##0.00;-,##0.00;_'
     TabOrder = 2
   end
   object FData: TDBEdit
@@ -60,7 +58,6 @@ object FormMetas: TFormMetas
     Top = 78
     Width = 120
     DataField = 'data_fim'
-    EditMask = '!99/99/0000;1;_'
     TabOrder = 3
   end
   object BNova: TButton

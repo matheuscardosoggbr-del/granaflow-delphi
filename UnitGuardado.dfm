@@ -34,7 +34,6 @@ object FormGuardado: TFormGuardado
     Top = 78
     Width = 140
     DataField = 'valor'
-    EditMask = '#,##0.00;-,##0.00;_'
     TabOrder = 1
   end
   object BNovo: TButton

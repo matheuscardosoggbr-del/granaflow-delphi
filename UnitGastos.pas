@@ -27,6 +27,7 @@ type
     procedure NovoGasto(Sender: TObject);
     procedure SalvarGasto(Sender: TObject);
     procedure ExcluirGasto(Sender: TObject);
+    procedure CategoriaAlterada(Sender: TObject);
   private
     FCategoriaIds: TStringList;
     procedure CarregarCategorias;
@@ -61,7 +62,7 @@ begin
   DMDB.TbGastos.FieldByName('id_usuario').AsInteger := UsuarioLogadoId;
   if FCategoria.ItemIndex >= 0 then
     DMDB.TbGastos.FieldByName('id_categoria').AsInteger :=
-      StrToInt(FCategoriaIds[FCategoria.ItemIndex]);
+      StrToIntDef(FCategoriaIds[FCategoria.ItemIndex], 0);
   DMDB.TbGastos.FieldByName('data_gasto').AsDateTime := Date;
 end;
 
@@ -89,6 +90,16 @@ begin
   if FCategoria.Items.Count > 0 then FCategoria.ItemIndex := 0;
 end;
 
+procedure TFormGastos.CategoriaAlterada(Sender: TObject);
+begin
+  if (FCategoria.ItemIndex < 0) or
+     (FCategoria.ItemIndex >= FCategoriaIds.Count) then
+    Exit;
+  if DMDB.TbGastos.State in dsEditModes then
+    DMDB.TbGastos.FieldByName('id_categoria').AsInteger :=
+      StrToIntDef(FCategoriaIds[FCategoria.ItemIndex], 0);
+end;
+
 procedure TFormGastos.SalvarGasto(Sender: TObject);
 begin
   if UsuarioLogadoId <= 0 then
@@ -103,10 +114,16 @@ begin
   begin ShowMessage('Escolha uma categoria.'); Exit; end;
   if FCategoria.ItemIndex >= FCategoriaIds.Count then
   begin ShowMessage('Escolha uma categoria valida.'); Exit; end;
-  if DMDB.TbGastos.State in dsEditModes then
-    DMDB.TbGastos.FieldByName('id_categoria').AsInteger :=
-      StrToInt(FCategoriaIds[FCategoria.ItemIndex]);
-  if DMDB.TbGastos.State in dsEditModes then DMDB.TbGastos.Post;
+  if StrToIntDef(FCategoriaIds[FCategoria.ItemIndex], 0) <= 0 then
+  begin ShowMessage('A categoria selecionada e invalida.'); Exit; end;
+  if not (DMDB.TbGastos.State in dsEditModes) then
+  begin ShowMessage('Inclua ou edite um gasto antes de salvar.'); Exit; end;
+  DMDB.TbGastos.FieldByName('id_categoria').AsInteger :=
+    StrToIntDef(FCategoriaIds[FCategoria.ItemIndex], 0);
+  if DMDB.TbGastos.FieldByName('id_categoria').IsNull or
+     (DMDB.TbGastos.FieldByName('id_categoria').AsInteger <= 0) then
+  begin ShowMessage('Escolha uma categoria valida.'); Exit; end;
+  DMDB.TbGastos.Post;
 end;
 
 procedure TFormGastos.ExcluirGasto(Sender: TObject);

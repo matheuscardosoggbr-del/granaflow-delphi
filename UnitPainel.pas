@@ -37,11 +37,14 @@ begin
   Consulta := TFDQuery.Create(nil);
   try
     Consulta.Connection := DMDB.DB;
-    Consulta.SQL.Text := 'SELECT COALESCE(SUM(valor), 0) AS total FROM ' +
+    Consulta.SQL.Text := 'SELECT SUM(valor) AS total FROM ' +
       NomeTabela + ' WHERE id_usuario = :id_usuario';
     Consulta.ParamByName('id_usuario').AsInteger := UsuarioLogadoId;
     Consulta.Open;
-    Result := Consulta.FieldByName('total').AsCurrency;
+    if Consulta.FieldByName('total').IsNull then
+      Result := 0
+    else
+      Result := Consulta.FieldByName('total').AsCurrency;
   finally
     Consulta.Free;
   end;

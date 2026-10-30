@@ -50,7 +50,6 @@ type
     TbReceitavalor: TBCDField;
     TbReceitadata_receita: TDateField;
     TbReceitadata_criacao: TDateTimeField;
-    TbReceitadata_atualizacao: TDateTimeField;
     TbSalarioid: TFDAutoIncField;
     TbSalarioid_usuario: TIntegerField;
     TbSalariovalor: TBCDField;

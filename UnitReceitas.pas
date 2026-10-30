@@ -26,7 +26,8 @@ type
     procedure ExcluirReceita(Sender: TObject);
   end;
 
-var FormReceitas: TFormReceitas;
+var
+  FormReceitas: TFormReceitas;
 
 implementation
 
@@ -48,19 +49,34 @@ end;
 procedure TFormReceitas.SalvarReceita(Sender: TObject);
 begin
   if UsuarioLogadoId <= 0 then
-  begin ShowMessage('Sessao de usuario invalida. Entre novamente.'); Exit; end;
-  if DMDB.TbReceita.State in dsEditModes then
-    DMDB.TbReceita.FieldByName('id_usuario').AsInteger := UsuarioLogadoId;
+  begin
+    ShowMessage('Sessão de usuário inválida. Entre novamente.');
+    Exit;
+  end;
+
+  if not (DMDB.TbReceita.State in dsEditModes) then
+    Exit;
+
   if Trim(DMDB.TbReceita.FieldByName('descricao').AsString) = '' then
-  begin ShowMessage('Informe uma descrição para a receita.'); Exit; end;
+  begin
+    ShowMessage('Informe uma descrição para a receita.');
+    Exit;
+  end;
+
   if DMDB.TbReceita.FieldByName('valor').AsCurrency <= 0 then
-  begin ShowMessage('Informe um valor maior que zero.'); Exit; end;
-  if DMDB.TbReceita.State in dsEditModes then DMDB.TbReceita.Post;
+  begin
+    ShowMessage('Informe um valor maior que zero.');
+    Exit;
+  end;
+
+  DMDB.TbReceita.FieldByName('id_usuario').AsInteger := UsuarioLogadoId;
+  DMDB.TbReceita.Post;
 end;
 
 procedure TFormReceitas.ExcluirReceita(Sender: TObject);
 begin
-  if not DMDB.TbReceita.IsEmpty then DMDB.TbReceita.Delete;
+  if not DMDB.TbReceita.IsEmpty then
+    DMDB.TbReceita.Delete;
 end;
 
 end.

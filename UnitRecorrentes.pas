@@ -4,7 +4,8 @@ interface
 
 uses
   System.SysUtils, System.Classes, Vcl.Forms, Vcl.Controls, Vcl.StdCtrls,
-  Vcl.DBCtrls, Vcl.DBGrids, Data.DB, FireDAC.Comp.Client, UnitDMDB;
+  Vcl.DBCtrls, Vcl.DBGrids, Vcl.Dialogs, Data.DB, FireDAC.Comp.Client,
+  UnitDMDB;
 
 type
   TFormRecorrentes = class(TForm)
@@ -71,14 +72,29 @@ end;
 
 procedure TFormRecorrentes.Salvar(Sender: TObject);
 begin
-  if FTabela.State in dsEditModes then
-    FTabela.FieldByName('id_usuario').AsInteger := UsuarioLogadoId;
-  if FTabela.State in dsEditModes then FTabela.Post;
+  if not (FTabela.State in dsEditModes) then
+    Exit;
+
+  if Trim(FTabela.FieldByName('descricao').AsString) = '' then
+  begin
+    ShowMessage('Informe uma descrição.');
+    Exit;
+  end;
+
+  if FTabela.FieldByName('valor').AsCurrency <= 0 then
+  begin
+    ShowMessage('Informe um valor maior que zero.');
+    Exit;
+  end;
+
+  FTabela.FieldByName('id_usuario').AsInteger := UsuarioLogadoId;
+  FTabela.Post;
 end;
 
 procedure TFormRecorrentes.Excluir(Sender: TObject);
 begin
-  if not FTabela.IsEmpty then FTabela.Delete;
+  if not FTabela.IsEmpty then
+    FTabela.Delete;
 end;
 
 end.

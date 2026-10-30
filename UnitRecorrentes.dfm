@@ -39,7 +39,6 @@ object FormRecorrentes: TFormRecorrentes
     Top = 78
     Width = 120
     DataField = 'valor'
-    EditMask = '#,##0.00;-,##0.00;_'
     TabOrder = 1
   end
   object FDia: TDBEdit
@@ -47,7 +46,6 @@ object FormRecorrentes: TFormRecorrentes
     Top = 78
     Width = 120
     DataField = 'dia_vencimento'
-    EditMask = '!99;1;_'
     TabOrder = 2
   end
   object BNovo: TButton

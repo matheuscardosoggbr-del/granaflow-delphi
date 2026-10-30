@@ -29,11 +29,14 @@ begin
   Consulta := TFDQuery.Create(nil);
   try
     Consulta.Connection := DMDB.DB;
-    Consulta.SQL.Text := 'SELECT COALESCE(SUM(valor), 0) AS total FROM ' +
+    Consulta.SQL.Text := 'SELECT SUM(valor) AS total FROM ' +
       NomeTabela + ' WHERE id_usuario = :id_usuario';
     Consulta.ParamByName('id_usuario').AsInteger := UsuarioLogadoId;
     Consulta.Open;
-    Result := Consulta.FieldByName('total').AsCurrency;
+    if Consulta.FieldByName('total').IsNull then
+      Result := 0
+    else
+      Result := Consulta.FieldByName('total').AsCurrency;
   finally
     Consulta.Free;
   end;
@@ -51,13 +54,13 @@ begin
   Salario := TotalDaTabela('salarios');
   Gastos := TotalDaTabela('gastos');
   FTexto.Lines.Clear;
-  FTexto.Lines.Add('RELATÓRIO FINANCEIRO');
+  FTexto.Lines.Add('RELATORIO FINANCEIRO');
   FTexto.Lines.Add('');
-  FTexto.Lines.Add('Usuário: ' + IntToStr(UsuarioLogadoId));
+  FTexto.Lines.Add('Usuario: ' + IntToStr(UsuarioLogadoId));
   FTexto.Lines.Add('Data: ' + DateToStr(Date));
   FTexto.Lines.Add('');
   FTexto.Lines.Add('Total de receitas: ' + FormatFloat('R$ #,##0.00', Receitas));
-  FTexto.Lines.Add('Salário mensal: ' + FormatFloat('R$ #,##0.00', Salario));
+  FTexto.Lines.Add('Salario mensal: ' + FormatFloat('R$ #,##0.00', Salario));
   FTexto.Lines.Add('Total de gastos: ' + FormatFloat('R$ #,##0.00', Gastos));
   FTexto.Lines.Add('Saldo final: ' + FormatFloat('R$ #,##0.00', Receitas + Salario - Gastos));
 end;
