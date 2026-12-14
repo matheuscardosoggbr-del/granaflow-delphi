@@ -1,11 +1,11 @@
-unit UnitGastos;
+﻿unit UnitGastos;
 
 interface
 
 uses
   System.SysUtils, System.Classes, Vcl.Forms, Vcl.Controls, Vcl.StdCtrls,
   Vcl.DBCtrls, Vcl.DBGrids, Data.DB, FireDAC.Comp.Client,
-  FireDAC.Stan.Param, Vcl.Dialogs, UnitDMDB;
+  FireDAC.Stan.Param, Vcl.Dialogs, UnitDMDB, Vcl.Grids, Vcl.ExtCtrls, Vcl.Mask;
 
 type
   TFormGastos = class(TForm)
